@@ -24,6 +24,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.example.animecharwidget.data.prefs.AvailableGenres
+import com.example.animecharwidget.data.prefs.AvailableLanguages
 import com.example.animecharwidget.data.prefs.UpdateIntervals
 import com.example.animecharwidget.data.prefs.UserSettings
 
@@ -31,13 +32,16 @@ import com.example.animecharwidget.data.prefs.UserSettings
 @Composable
 fun SettingsScreen(
     settings: UserSettings,
-    onApplyAndRefresh: (genres: Set<String>, intervalMinutes: Long) -> Unit
+    onApplyAndRefresh: (genres: Set<String>, intervalMinutes: Long, language: String) -> Unit
 ) {
     var selectedGenres by remember(settings.selectedGenres) {
         mutableStateOf(settings.selectedGenres)
     }
     var selectedInterval by remember(settings.updateIntervalMinutes) {
         mutableLongStateOf(settings.updateIntervalMinutes)
+    }
+    var selectedLanguage by remember(settings.targetLanguage) {
+        mutableStateOf(settings.targetLanguage)
     }
 
     Column(
@@ -46,10 +50,7 @@ fun SettingsScreen(
             .verticalScroll(rememberScrollState())
             .padding(16.dp)
     ) {
-        Text(
-            text = "Жанры аниме",
-            style = MaterialTheme.typography.titleMedium
-        )
+        Text(text = "Жанры аниме", style = MaterialTheme.typography.titleMedium)
         Spacer(modifier = Modifier.height(8.dp))
 
         FlowRow(
@@ -74,10 +75,25 @@ fun SettingsScreen(
 
         Spacer(modifier = Modifier.height(24.dp))
 
-        Text(
-            text = "Интервал автообновления",
-            style = MaterialTheme.typography.titleMedium
-        )
+        Text(text = "Язык описания", style = MaterialTheme.typography.titleMedium)
+        Spacer(modifier = Modifier.height(8.dp))
+
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            AvailableLanguages.ALL.forEach { (code, label) ->
+                FilterChip(
+                    selected = selectedLanguage == code,
+                    onClick = { selectedLanguage = code },
+                    label = { Text(label) }
+                )
+            }
+        }
+
+        Spacer(modifier = Modifier.height(24.dp))
+
+        Text(text = "Интервал автообновления", style = MaterialTheme.typography.titleMedium)
         Spacer(modifier = Modifier.height(8.dp))
 
         FlowRow(
@@ -96,7 +112,7 @@ fun SettingsScreen(
         Spacer(modifier = Modifier.height(32.dp))
 
         Button(
-            onClick = { onApplyAndRefresh(selectedGenres, selectedInterval) },
+            onClick = { onApplyAndRefresh(selectedGenres, selectedInterval, selectedLanguage) },
             modifier = Modifier.fillMaxWidth()
         ) {
             Text("Применить и обновить виджет")

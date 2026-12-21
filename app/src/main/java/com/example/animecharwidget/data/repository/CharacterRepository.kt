@@ -6,15 +6,18 @@ import com.example.animecharwidget.data.local.CharacterEntity
 import com.example.animecharwidget.data.prefs.SettingsRepository
 import com.example.animecharwidget.data.remote.AniListClient
 import com.example.animecharwidget.data.remote.ImageDownloader
+import com.example.animecharwidget.data.remote.TextTranslator
+import com.example.animecharwidget.worker.WorkScheduler
 import kotlinx.coroutines.flow.Flow
 
 class CharacterRepository(context: Context) {
 
-    private val db = AppDatabase.getInstance(context)
+    private val appContext = context.applicationContext
+    private val db = AppDatabase.getInstance(appContext)
     private val dao = db.characterDao()
-    val settings = SettingsRepository(context)
+    val settings = SettingsRepository(appContext)
     private val api = AniListClient()
-    private val downloader = ImageDownloader(context)
+    private val downloader = ImageDownloader(appContext)
 
     fun observeAll(): Flow<List<CharacterEntity>> = dao.observeAll()
     fun observeFavorites(): Flow<List<CharacterEntity>> = dao.observeFavorites()
@@ -36,13 +39,16 @@ class CharacterRepository(context: Context) {
         val localPath = downloader.downloadAndCompress(remote.imageUrl, remote.anilistId)
             ?: return null
 
+        val translatedName = TextTranslator.translate(remote.name, userSettings.targetLanguage)
+        val translatedDesc = TextTranslator.translate(remote.description, userSettings.targetLanguage)
+
         val existing = dao.getByAnilistId(remote.anilistId)
         val entity = CharacterEntity(
             id = existing?.id ?: 0,
             anilistId = remote.anilistId,
-            name = remote.name,
+            name = translatedName,
             animeTitle = remote.animeTitle,
-            description = remote.description,
+            description = translatedDesc,
             localImagePath = localPath,
             siteUrl = remote.siteUrl,
             isFavorite = existing?.isFavorite ?: false,
@@ -54,6 +60,9 @@ class CharacterRepository(context: Context) {
     }
 
     suspend fun pinToWidget(character: CharacterEntity) {
+        // Отменяем все Worker'ы, чтобы выбранный персонаж не был перезаписан
+        // через секунду после "На виджет".
+        WorkScheduler.cancelAll(appContext)
         settings.setCurrentCharacterId(character.anilistId)
     }
 

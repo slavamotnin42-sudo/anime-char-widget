@@ -57,8 +57,8 @@ dependencies {
     implementation("androidx.compose.material:material-icons-extended")
 
     // Jetpack Glance (AppWidget)
-    implementation("androidx.glance:glance-appwidget:1.1.1")
-    implementation("androidx.glance:glance-material3:1.1.1")
+    //implementation("androidx.glance:glance-appwidget:1.1.1")
+    //implementation("androidx.glance:glance-material3:1.1.1")
 
     // Room
     val roomVersion = "2.6.1"
@@ -80,4 +80,7 @@ dependencies {
 
     // Coil для Compose (история/модальное окно)
     implementation("io.coil-kt:coil-compose:2.7.0")
+
+    // ML Kit on-device translate
+    implementation("com.google.mlkit:translate:17.0.3")
 }

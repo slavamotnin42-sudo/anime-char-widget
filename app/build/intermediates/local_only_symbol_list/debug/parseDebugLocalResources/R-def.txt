@@ -1,6 +1,19 @@
 R_DEF: Internal format may change without notice
 local
+drawable ic_refresh
+drawable widget_bg
+drawable widget_button_bg
+drawable widget_image_bg
+id widget_desc
+id widget_image
+id widget_name
+id widget_refresh
+id widget_root
+id widget_title
+layout widget_compact
+layout widget_wide
 string app_name
 string widget_description
+string widget_refresh
 style Theme.AnimeCharWidget
 xml anime_widget_info

@@ -28,6 +28,7 @@ data class UserSettings(
     val updateIntervalMinutes: Long = 60L,
     val currentCharacterAnilistId: Int = -1,
     val isRefreshing: Boolean = false,
+    val targetLanguage: String = "ru", // "en" = без перевода
     val palette: WidgetPalette = WidgetPalette()
 )
 
@@ -36,6 +37,19 @@ object AvailableGenres {
         "Action", "Adventure", "Comedy", "Drama", "Fantasy",
         "Horror", "Mecha", "Mystery", "Psychological", "Romance",
         "Sci-Fi", "Slice of Life", "Sports", "Supernatural", "Thriller"
+    )
+}
+
+object AvailableLanguages {
+    // code -> отображаемое имя
+    val ALL: List<Pair<String, String>> = listOf(
+        "ru" to "Русский",
+        "en" to "English (без перевода)",
+        "de" to "Deutsch",
+        "fr" to "Français",
+        "es" to "Español",
+        "ja" to "日本語",
+        "zh" to "中文"
     )
 }
 
@@ -60,6 +74,7 @@ class SettingsRepository(private val context: Context) {
         val INTERVAL = longPreferencesKey("update_interval_minutes")
         val CURRENT_CHAR_ID = intPreferencesKey("current_char_anilist_id")
         val IS_REFRESHING = booleanPreferencesKey("is_refreshing")
+        val TARGET_LANG = stringPreferencesKey("target_language")
         val BG_COLOR = stringPreferencesKey("palette_bg_color")
         val TITLE_COLOR = stringPreferencesKey("palette_title_color")
         val SUBTITLE_COLOR = stringPreferencesKey("palette_subtitle_color")
@@ -73,6 +88,7 @@ class SettingsRepository(private val context: Context) {
             updateIntervalMinutes = prefs[Keys.INTERVAL] ?: 60L,
             currentCharacterAnilistId = prefs[Keys.CURRENT_CHAR_ID] ?: -1,
             isRefreshing = prefs[Keys.IS_REFRESHING] ?: false,
+            targetLanguage = prefs[Keys.TARGET_LANG] ?: "ru",
             palette = WidgetPalette(
                 backgroundColorHex = prefs[Keys.BG_COLOR]?.toLongOrNull(16) ?: defaultPalette.backgroundColorHex,
                 titleColorHex = prefs[Keys.TITLE_COLOR]?.toLongOrNull(16) ?: defaultPalette.titleColorHex,
@@ -88,6 +104,12 @@ class SettingsRepository(private val context: Context) {
         context.dataStore.edit { prefs ->
             prefs[Keys.GENRES] = genres
             prefs[Keys.INTERVAL] = intervalMinutes.coerceAtLeast(15L)
+        }
+    }
+
+    suspend fun saveTargetLanguage(lang: String) {
+        context.dataStore.edit { prefs ->
+            prefs[Keys.TARGET_LANG] = lang
         }
     }
 

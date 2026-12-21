@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.example.animecharwidget.app-mergeDebugResources-62:/values-v30/values-v30.xml",
+            "outputFile": "com.example.animecharwidget.app-mergeDebugResources-64:/values-v30/values-v30.xml",
             "map": [
                 {
                     "source": "/home/bober/.gradle/caches/9.6.0/transforms/062e35c5d86abc4fa195647d39820e42/transformed/material3-release/res/values-v30/values-v30.xml",

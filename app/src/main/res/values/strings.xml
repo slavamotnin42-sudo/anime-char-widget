@@ -1,4 +1,5 @@
 <resources>
-    <string name="app_name">AnimeChar Widget</string>
-    <string name="widget_description">Случайный аниме-персонаж с AniList</string>
+    <string name="app_name">Anime Char Widget</string>
+    <string name="widget_description">Random anime character</string>
+    <string name="widget_refresh">Обновить</string>
 </resources>

@@ -1,6 +1,38 @@
 [
     {
-        "merged": "com.example.animecharwidget.app-debug-64:/xml_anime_widget_info.xml.flat",
-        "source": "com.example.animecharwidget.app-main-66:/xml/anime_widget_info.xml"
+        "merged": "/home/bober/.gradle/daemon/9.6.0/com.example.animecharwidget.app-debug-66:/layout_widget_compact.xml.flat",
+        "source": "/home/bober/.gradle/daemon/9.6.0/com.example.animecharwidget.app-main-68:/layout/widget_compact.xml"
+    },
+    {
+        "merged": "/home/bober/.gradle/daemon/9.6.0/com.example.animecharwidget.app-debug-66:/layout_widget_wide.xml.flat",
+        "source": "/home/bober/.gradle/daemon/9.6.0/com.example.animecharwidget.app-main-68:/layout/widget_wide.xml"
+    },
+    {
+        "merged": "/home/bober/.gradle/daemon/9.6.0/com.example.animecharwidget.app-debug-66:/drawable_widget_image_bg.xml.flat",
+        "source": "/home/bober/.gradle/daemon/9.6.0/com.example.animecharwidget.app-main-68:/drawable/widget_image_bg.xml"
+    },
+    {
+        "merged": "/home/bober/.gradle/daemon/9.6.0/com.example.animecharwidget.app-debug-66:/xml_anime_widget_info.xml.flat",
+        "source": "/home/bober/.gradle/daemon/9.6.0/com.example.animecharwidget.app-main-68:/xml/anime_widget_info.xml"
+    },
+    {
+        "merged": "/home/bober/.gradle/daemon/9.6.0/com.example.animecharwidget.app-debug-66:/drawable_widget_button_bg.xml.flat",
+        "source": "/home/bober/.gradle/daemon/9.6.0/com.example.animecharwidget.app-main-68:/drawable/widget_button_bg.xml"
+    },
+    {
+        "merged": "com.example.animecharwidget.app-debug-66:/layout_widget_wide.xml.flat",
+        "source": "com.example.animecharwidget.app-main-68:/layout/widget_wide.xml"
+    },
+    {
+        "merged": "com.example.animecharwidget.app-debug-66:/layout_widget_compact.xml.flat",
+        "source": "com.example.animecharwidget.app-main-68:/layout/widget_compact.xml"
+    },
+    {
+        "merged": "/home/bober/.gradle/daemon/9.6.0/com.example.animecharwidget.app-debug-66:/drawable_widget_bg.xml.flat",
+        "source": "/home/bober/.gradle/daemon/9.6.0/com.example.animecharwidget.app-main-68:/drawable/widget_bg.xml"
+    },
+    {
+        "merged": "/home/bober/.gradle/daemon/9.6.0/com.example.animecharwidget.app-debug-66:/drawable_ic_refresh.xml.flat",
+        "source": "/home/bober/.gradle/daemon/9.6.0/com.example.animecharwidget.app-main-68:/drawable/ic_refresh.xml"
     }
 ]
