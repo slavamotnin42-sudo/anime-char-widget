@@ -14,22 +14,65 @@ import kotlinx.coroutines.flow.map
 
 private val Context.dataStore by preferencesDataStore(name = "anime_widget_settings")
 
-data class WidgetPalette(
-    val backgroundColorHex: Long = 0xEB1E1E1E,
-    val titleColorHex: Long = 0xFFF2F2F2,
-    val subtitleColorHex: Long = 0xFF90CAF9,
-    val descriptionColorHex: Long = 0xFFB0B0B0,
-    val buttonBgColorHex: Long = 0x33FFFFFF,
-    val buttonIconColorHex: Long = 0xFFF2F2F2
-)
+enum class WidgetTheme(
+    val bgColorHex: Long,
+    val titleColorHex: Long,
+    val subtitleColorHex: Long,
+    val descriptionColorHex: Long,
+    val buttonBgColorHex: Long,
+    val buttonIconColorHex: Long
+) {
+    DARK(
+        bgColorHex = 0xFF1E1E1E,
+        titleColorHex = 0xFFF2F2F2,
+        subtitleColorHex = 0xFF90CAF9,
+        descriptionColorHex = 0xFFB0B0B0,
+        buttonBgColorHex = 0x33FFFFFF,
+        buttonIconColorHex = 0xFFF2F2F2
+    ),
+    LIGHT(
+        bgColorHex = 0xFFF5F5F5,
+        titleColorHex = 0xFF1A1A1A,
+        subtitleColorHex = 0xFF1565C0,
+        descriptionColorHex = 0xFF424242,
+        buttonBgColorHex = 0x33000000,
+        buttonIconColorHex = 0xFF1A1A1A
+    ),
+    AMOLED(
+        bgColorHex = 0xFF000000,
+        titleColorHex = 0xFFFFFFFF,
+        subtitleColorHex = 0xFF64B5F6,
+        descriptionColorHex = 0xFFB0B0B0,
+        buttonBgColorHex = 0x33FFFFFF,
+        buttonIconColorHex = 0xFFFFFFFF
+    );
+
+    companion object {
+        fun fromName(name: String?): WidgetTheme =
+            entries.firstOrNull { it.name.equals(name, ignoreCase = true) } ?: DARK
+    }
+}
+
+enum class WidgetOpacity(val percent: Int, val alphaHex: String) {
+    P100(100, "FF"),
+    P85(85, "D9"),
+    P70(70, "B3"),
+    P50(50, "80");
+
+    companion object {
+        fun fromPercent(p: Int): WidgetOpacity =
+            entries.firstOrNull { it.percent == p } ?: P100
+    }
+}
 
 data class UserSettings(
     val selectedGenres: Set<String> = setOf("Action", "Adventure", "Drama", "Fantasy", "Sci-Fi"),
     val updateIntervalMinutes: Long = 60L,
     val currentCharacterAnilistId: Int = -1,
     val isRefreshing: Boolean = false,
-    val targetLanguage: String = "ru", // "en" = без перевода
-    val palette: WidgetPalette = WidgetPalette()
+    val targetLanguage: String = "ru",
+    val theme: WidgetTheme = WidgetTheme.DARK,
+    val opacity: WidgetOpacity = WidgetOpacity.P100
 )
 
 object AvailableGenres {
@@ -41,7 +84,6 @@ object AvailableGenres {
 }
 
 object AvailableLanguages {
-    // code -> отображаемое имя
     val ALL: List<Pair<String, String>> = listOf(
         "ru" to "Русский",
         "en" to "English (без перевода)",
@@ -75,26 +117,19 @@ class SettingsRepository(private val context: Context) {
         val CURRENT_CHAR_ID = intPreferencesKey("current_char_anilist_id")
         val IS_REFRESHING = booleanPreferencesKey("is_refreshing")
         val TARGET_LANG = stringPreferencesKey("target_language")
-        val BG_COLOR = stringPreferencesKey("palette_bg_color")
-        val TITLE_COLOR = stringPreferencesKey("palette_title_color")
-        val SUBTITLE_COLOR = stringPreferencesKey("palette_subtitle_color")
-        val DESC_COLOR = stringPreferencesKey("palette_desc_color")
+        val THEME = stringPreferencesKey("widget_theme")
+        val OPACITY = intPreferencesKey("widget_opacity")
     }
 
     val settingsFlow: Flow<UserSettings> = context.dataStore.data.map { prefs ->
-        val defaultPalette = WidgetPalette()
         UserSettings(
             selectedGenres = prefs[Keys.GENRES] ?: UserSettings().selectedGenres,
             updateIntervalMinutes = prefs[Keys.INTERVAL] ?: 60L,
             currentCharacterAnilistId = prefs[Keys.CURRENT_CHAR_ID] ?: -1,
             isRefreshing = prefs[Keys.IS_REFRESHING] ?: false,
             targetLanguage = prefs[Keys.TARGET_LANG] ?: "ru",
-            palette = WidgetPalette(
-                backgroundColorHex = prefs[Keys.BG_COLOR]?.toLongOrNull(16) ?: defaultPalette.backgroundColorHex,
-                titleColorHex = prefs[Keys.TITLE_COLOR]?.toLongOrNull(16) ?: defaultPalette.titleColorHex,
-                subtitleColorHex = prefs[Keys.SUBTITLE_COLOR]?.toLongOrNull(16) ?: defaultPalette.subtitleColorHex,
-                descriptionColorHex = prefs[Keys.DESC_COLOR]?.toLongOrNull(16) ?: defaultPalette.descriptionColorHex
-            )
+            theme = WidgetTheme.fromName(prefs[Keys.THEME]),
+            opacity = WidgetOpacity.fromPercent(prefs[Keys.OPACITY] ?: 100)
         )
     }
 
@@ -110,6 +145,18 @@ class SettingsRepository(private val context: Context) {
     suspend fun saveTargetLanguage(lang: String) {
         context.dataStore.edit { prefs ->
             prefs[Keys.TARGET_LANG] = lang
+        }
+    }
+
+    suspend fun saveTheme(theme: WidgetTheme) {
+        context.dataStore.edit { prefs ->
+            prefs[Keys.THEME] = theme.name
+        }
+    }
+
+    suspend fun saveOpacity(opacity: WidgetOpacity) {
+        context.dataStore.edit { prefs ->
+            prefs[Keys.OPACITY] = opacity.percent
         }
     }
 

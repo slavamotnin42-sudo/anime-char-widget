@@ -1,11 +1,7 @@
 [
     {
-        "merged": "/home/bober/.gradle/daemon/9.6.0/com.example.animecharwidget.app-debug-66:/layout_widget_compact.xml.flat",
-        "source": "/home/bober/.gradle/daemon/9.6.0/com.example.animecharwidget.app-main-68:/layout/widget_compact.xml"
-    },
-    {
-        "merged": "/home/bober/.gradle/daemon/9.6.0/com.example.animecharwidget.app-debug-66:/layout_widget_wide.xml.flat",
-        "source": "/home/bober/.gradle/daemon/9.6.0/com.example.animecharwidget.app-main-68:/layout/widget_wide.xml"
+        "merged": "/home/bober/.gradle/daemon/9.6.0/com.example.animecharwidget.app-debug-66:/drawable_widget_bg_light_70.xml.flat",
+        "source": "/home/bober/.gradle/daemon/9.6.0/com.example.animecharwidget.app-main-68:/drawable/widget_bg_light_70.xml"
     },
     {
         "merged": "/home/bober/.gradle/daemon/9.6.0/com.example.animecharwidget.app-debug-66:/drawable_widget_image_bg.xml.flat",
@@ -16,23 +12,71 @@
         "source": "/home/bober/.gradle/daemon/9.6.0/com.example.animecharwidget.app-main-68:/xml/anime_widget_info.xml"
     },
     {
+        "merged": "/home/bober/.gradle/daemon/9.6.0/com.example.animecharwidget.app-debug-66:/drawable_widget_bg_dark_85.xml.flat",
+        "source": "/home/bober/.gradle/daemon/9.6.0/com.example.animecharwidget.app-main-68:/drawable/widget_bg_dark_85.xml"
+    },
+    {
         "merged": "/home/bober/.gradle/daemon/9.6.0/com.example.animecharwidget.app-debug-66:/drawable_widget_button_bg.xml.flat",
         "source": "/home/bober/.gradle/daemon/9.6.0/com.example.animecharwidget.app-main-68:/drawable/widget_button_bg.xml"
     },
     {
-        "merged": "com.example.animecharwidget.app-debug-66:/layout_widget_wide.xml.flat",
-        "source": "com.example.animecharwidget.app-main-68:/layout/widget_wide.xml"
+        "merged": "/home/bober/.gradle/daemon/9.6.0/com.example.animecharwidget.app-debug-66:/drawable_widget_bg_amoled_50.xml.flat",
+        "source": "/home/bober/.gradle/daemon/9.6.0/com.example.animecharwidget.app-main-68:/drawable/widget_bg_amoled_50.xml"
     },
     {
-        "merged": "com.example.animecharwidget.app-debug-66:/layout_widget_compact.xml.flat",
-        "source": "com.example.animecharwidget.app-main-68:/layout/widget_compact.xml"
+        "merged": "/home/bober/.gradle/daemon/9.6.0/com.example.animecharwidget.app-debug-66:/drawable_widget_bg_light_50.xml.flat",
+        "source": "/home/bober/.gradle/daemon/9.6.0/com.example.animecharwidget.app-main-68:/drawable/widget_bg_light_50.xml"
+    },
+    {
+        "merged": "/home/bober/.gradle/daemon/9.6.0/com.example.animecharwidget.app-debug-66:/drawable_widget_bg_light_100.xml.flat",
+        "source": "/home/bober/.gradle/daemon/9.6.0/com.example.animecharwidget.app-main-68:/drawable/widget_bg_light_100.xml"
+    },
+    {
+        "merged": "/home/bober/.gradle/daemon/9.6.0/com.example.animecharwidget.app-debug-66:/drawable_widget_bg_amoled_85.xml.flat",
+        "source": "/home/bober/.gradle/daemon/9.6.0/com.example.animecharwidget.app-main-68:/drawable/widget_bg_amoled_85.xml"
+    },
+    {
+        "merged": "/home/bober/.gradle/daemon/9.6.0/com.example.animecharwidget.app-debug-66:/layout_widget_compact.xml.flat",
+        "source": "/home/bober/.gradle/daemon/9.6.0/com.example.animecharwidget.app-main-68:/layout/widget_compact.xml"
+    },
+    {
+        "merged": "/home/bober/.gradle/daemon/9.6.0/com.example.animecharwidget.app-debug-66:/layout_widget_wide.xml.flat",
+        "source": "/home/bober/.gradle/daemon/9.6.0/com.example.animecharwidget.app-main-68:/layout/widget_wide.xml"
+    },
+    {
+        "merged": "/home/bober/.gradle/daemon/9.6.0/com.example.animecharwidget.app-debug-66:/drawable_widget_bg_amoled_100.xml.flat",
+        "source": "/home/bober/.gradle/daemon/9.6.0/com.example.animecharwidget.app-main-68:/drawable/widget_bg_amoled_100.xml"
+    },
+    {
+        "merged": "com.example.animecharwidget.app-debug-66:/drawable_widget_bg.xml.flat",
+        "source": "com.example.animecharwidget.app-main-68:/drawable/widget_bg.xml"
+    },
+    {
+        "merged": "/home/bober/.gradle/daemon/9.6.0/com.example.animecharwidget.app-debug-66:/drawable_widget_bg_amoled_70.xml.flat",
+        "source": "/home/bober/.gradle/daemon/9.6.0/com.example.animecharwidget.app-main-68:/drawable/widget_bg_amoled_70.xml"
+    },
+    {
+        "merged": "/home/bober/.gradle/daemon/9.6.0/com.example.animecharwidget.app-debug-66:/drawable_widget_bg_dark_50.xml.flat",
+        "source": "/home/bober/.gradle/daemon/9.6.0/com.example.animecharwidget.app-main-68:/drawable/widget_bg_dark_50.xml"
+    },
+    {
+        "merged": "/home/bober/.gradle/daemon/9.6.0/com.example.animecharwidget.app-debug-66:/drawable_widget_bg_light_85.xml.flat",
+        "source": "/home/bober/.gradle/daemon/9.6.0/com.example.animecharwidget.app-main-68:/drawable/widget_bg_light_85.xml"
     },
     {
         "merged": "/home/bober/.gradle/daemon/9.6.0/com.example.animecharwidget.app-debug-66:/drawable_widget_bg.xml.flat",
         "source": "/home/bober/.gradle/daemon/9.6.0/com.example.animecharwidget.app-main-68:/drawable/widget_bg.xml"
     },
     {
+        "merged": "/home/bober/.gradle/daemon/9.6.0/com.example.animecharwidget.app-debug-66:/drawable_widget_bg_dark_100.xml.flat",
+        "source": "/home/bober/.gradle/daemon/9.6.0/com.example.animecharwidget.app-main-68:/drawable/widget_bg_dark_100.xml"
+    },
+    {
         "merged": "/home/bober/.gradle/daemon/9.6.0/com.example.animecharwidget.app-debug-66:/drawable_ic_refresh.xml.flat",
         "source": "/home/bober/.gradle/daemon/9.6.0/com.example.animecharwidget.app-main-68:/drawable/ic_refresh.xml"
+    },
+    {
+        "merged": "/home/bober/.gradle/daemon/9.6.0/com.example.animecharwidget.app-debug-66:/drawable_widget_bg_dark_70.xml.flat",
+        "source": "/home/bober/.gradle/daemon/9.6.0/com.example.animecharwidget.app-main-68:/drawable/widget_bg_dark_70.xml"
     }
 ]

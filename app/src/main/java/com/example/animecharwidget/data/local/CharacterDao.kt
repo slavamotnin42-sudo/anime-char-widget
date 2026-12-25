@@ -18,6 +18,9 @@ interface CharacterDao {
     @Query("SELECT anilistId FROM characters ORDER BY timestamp DESC LIMIT 50")
     suspend fun getLastFiftyAnilistIds(): List<Int>
 
+    @Query("SELECT localImagePath FROM characters")
+    suspend fun getAllImagePaths(): List<String>
+
     @Query("SELECT * FROM characters WHERE anilistId = :anilistId LIMIT 1")
     suspend fun getByAnilistId(anilistId: Int): CharacterEntity?
 

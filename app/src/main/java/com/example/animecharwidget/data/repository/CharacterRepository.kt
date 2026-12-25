@@ -8,6 +8,9 @@ import com.example.animecharwidget.data.remote.AniListClient
 import com.example.animecharwidget.data.remote.ImageDownloader
 import com.example.animecharwidget.data.remote.TextTranslator
 import com.example.animecharwidget.worker.WorkScheduler
+import kotlinx.coroutines.async
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 
 class CharacterRepository(context: Context) {
@@ -30,17 +33,24 @@ class CharacterRepository(context: Context) {
     suspend fun fetchAndSaveNewCharacter(): CharacterEntity? {
         val userSettings = settings.getSettings()
         val recentIds = dao.getLastFiftyAnilistIds().toSet()
+        val keepPaths = dao.getAllImagePaths().toSet()
 
         val remote = api.fetchRandomCharacter(
             genres = userSettings.selectedGenres,
             excludedIds = recentIds
         ) ?: return null
 
-        val localPath = downloader.downloadAndCompress(remote.imageUrl, remote.anilistId)
-            ?: return null
+        val localPath = downloader.downloadAndCompress(
+            imageUrl = remote.imageUrl,
+            anilistId = remote.anilistId,
+            keepPaths = keepPaths
+        ) ?: return null
 
-        val translatedName = TextTranslator.translate(remote.name, userSettings.targetLanguage)
-        val translatedDesc = TextTranslator.translate(remote.description, userSettings.targetLanguage)
+        val (translatedName, translatedDesc) = coroutineScope {
+            val nameDeferred = async { TextTranslator.translate(remote.name, userSettings.targetLanguage) }
+            val descDeferred = async { TextTranslator.translate(remote.description, userSettings.targetLanguage) }
+            nameDeferred.await() to descDeferred.await()
+        }
 
         val existing = dao.getByAnilistId(remote.anilistId)
         val entity = CharacterEntity(
@@ -51,6 +61,7 @@ class CharacterRepository(context: Context) {
             description = translatedDesc,
             localImagePath = localPath,
             siteUrl = remote.siteUrl,
+            imageUrl = remote.imageUrl,
             isFavorite = existing?.isFavorite ?: false,
             timestamp = System.currentTimeMillis()
         )
@@ -60,9 +71,8 @@ class CharacterRepository(context: Context) {
     }
 
     suspend fun pinToWidget(character: CharacterEntity) {
-        // Отменяем все Worker'ы, чтобы выбранный персонаж не был перезаписан
-        // через секунду после "На виджет".
         WorkScheduler.cancelAll(appContext)
+        delay(400)
         settings.setCurrentCharacterId(character.anilistId)
     }
 

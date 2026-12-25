@@ -46,7 +46,7 @@ public final class CharacterDao_Impl implements CharacterDao {
       @Override
       @NonNull
       protected String createQuery() {
-        return "INSERT OR REPLACE INTO `characters` (`id`,`anilistId`,`name`,`animeTitle`,`description`,`localImagePath`,`siteUrl`,`isFavorite`,`timestamp`) VALUES (nullif(?, 0),?,?,?,?,?,?,?,?)";
+        return "INSERT OR REPLACE INTO `characters` (`id`,`anilistId`,`name`,`animeTitle`,`description`,`localImagePath`,`siteUrl`,`imageUrl`,`isFavorite`,`timestamp`) VALUES (nullif(?, 0),?,?,?,?,?,?,?,?,?)";
       }
 
       @Override
@@ -59,9 +59,10 @@ public final class CharacterDao_Impl implements CharacterDao {
         statement.bindString(5, entity.getDescription());
         statement.bindString(6, entity.getLocalImagePath());
         statement.bindString(7, entity.getSiteUrl());
+        statement.bindString(8, entity.getImageUrl());
         final int _tmp = entity.isFavorite() ? 1 : 0;
-        statement.bindLong(8, _tmp);
-        statement.bindLong(9, entity.getTimestamp());
+        statement.bindLong(9, _tmp);
+        statement.bindLong(10, entity.getTimestamp());
       }
     };
     this.__preparedStmtOfSetFavorite = new SharedSQLiteStatement(__db) {
@@ -170,6 +171,7 @@ public final class CharacterDao_Impl implements CharacterDao {
           final int _cursorIndexOfDescription = CursorUtil.getColumnIndexOrThrow(_cursor, "description");
           final int _cursorIndexOfLocalImagePath = CursorUtil.getColumnIndexOrThrow(_cursor, "localImagePath");
           final int _cursorIndexOfSiteUrl = CursorUtil.getColumnIndexOrThrow(_cursor, "siteUrl");
+          final int _cursorIndexOfImageUrl = CursorUtil.getColumnIndexOrThrow(_cursor, "imageUrl");
           final int _cursorIndexOfIsFavorite = CursorUtil.getColumnIndexOrThrow(_cursor, "isFavorite");
           final int _cursorIndexOfTimestamp = CursorUtil.getColumnIndexOrThrow(_cursor, "timestamp");
           final List<CharacterEntity> _result = new ArrayList<CharacterEntity>(_cursor.getCount());
@@ -189,13 +191,15 @@ public final class CharacterDao_Impl implements CharacterDao {
             _tmpLocalImagePath = _cursor.getString(_cursorIndexOfLocalImagePath);
             final String _tmpSiteUrl;
             _tmpSiteUrl = _cursor.getString(_cursorIndexOfSiteUrl);
+            final String _tmpImageUrl;
+            _tmpImageUrl = _cursor.getString(_cursorIndexOfImageUrl);
             final boolean _tmpIsFavorite;
             final int _tmp;
             _tmp = _cursor.getInt(_cursorIndexOfIsFavorite);
             _tmpIsFavorite = _tmp != 0;
             final long _tmpTimestamp;
             _tmpTimestamp = _cursor.getLong(_cursorIndexOfTimestamp);
-            _item = new CharacterEntity(_tmpId,_tmpAnilistId,_tmpName,_tmpAnimeTitle,_tmpDescription,_tmpLocalImagePath,_tmpSiteUrl,_tmpIsFavorite,_tmpTimestamp);
+            _item = new CharacterEntity(_tmpId,_tmpAnilistId,_tmpName,_tmpAnimeTitle,_tmpDescription,_tmpLocalImagePath,_tmpSiteUrl,_tmpImageUrl,_tmpIsFavorite,_tmpTimestamp);
             _result.add(_item);
           }
           return _result;
@@ -228,6 +232,7 @@ public final class CharacterDao_Impl implements CharacterDao {
           final int _cursorIndexOfDescription = CursorUtil.getColumnIndexOrThrow(_cursor, "description");
           final int _cursorIndexOfLocalImagePath = CursorUtil.getColumnIndexOrThrow(_cursor, "localImagePath");
           final int _cursorIndexOfSiteUrl = CursorUtil.getColumnIndexOrThrow(_cursor, "siteUrl");
+          final int _cursorIndexOfImageUrl = CursorUtil.getColumnIndexOrThrow(_cursor, "imageUrl");
           final int _cursorIndexOfIsFavorite = CursorUtil.getColumnIndexOrThrow(_cursor, "isFavorite");
           final int _cursorIndexOfTimestamp = CursorUtil.getColumnIndexOrThrow(_cursor, "timestamp");
           final List<CharacterEntity> _result = new ArrayList<CharacterEntity>(_cursor.getCount());
@@ -247,13 +252,15 @@ public final class CharacterDao_Impl implements CharacterDao {
             _tmpLocalImagePath = _cursor.getString(_cursorIndexOfLocalImagePath);
             final String _tmpSiteUrl;
             _tmpSiteUrl = _cursor.getString(_cursorIndexOfSiteUrl);
+            final String _tmpImageUrl;
+            _tmpImageUrl = _cursor.getString(_cursorIndexOfImageUrl);
             final boolean _tmpIsFavorite;
             final int _tmp;
             _tmp = _cursor.getInt(_cursorIndexOfIsFavorite);
             _tmpIsFavorite = _tmp != 0;
             final long _tmpTimestamp;
             _tmpTimestamp = _cursor.getLong(_cursorIndexOfTimestamp);
-            _item = new CharacterEntity(_tmpId,_tmpAnilistId,_tmpName,_tmpAnimeTitle,_tmpDescription,_tmpLocalImagePath,_tmpSiteUrl,_tmpIsFavorite,_tmpTimestamp);
+            _item = new CharacterEntity(_tmpId,_tmpAnilistId,_tmpName,_tmpAnimeTitle,_tmpDescription,_tmpLocalImagePath,_tmpSiteUrl,_tmpImageUrl,_tmpIsFavorite,_tmpTimestamp);
             _result.add(_item);
           }
           return _result;
@@ -296,6 +303,32 @@ public final class CharacterDao_Impl implements CharacterDao {
   }
 
   @Override
+  public Object getAllImagePaths(final Continuation<? super List<String>> $completion) {
+    final String _sql = "SELECT localImagePath FROM characters";
+    final RoomSQLiteQuery _statement = RoomSQLiteQuery.acquire(_sql, 0);
+    final CancellationSignal _cancellationSignal = DBUtil.createCancellationSignal();
+    return CoroutinesRoom.execute(__db, false, _cancellationSignal, new Callable<List<String>>() {
+      @Override
+      @NonNull
+      public List<String> call() throws Exception {
+        final Cursor _cursor = DBUtil.query(__db, _statement, false, null);
+        try {
+          final List<String> _result = new ArrayList<String>(_cursor.getCount());
+          while (_cursor.moveToNext()) {
+            final String _item;
+            _item = _cursor.getString(0);
+            _result.add(_item);
+          }
+          return _result;
+        } finally {
+          _cursor.close();
+          _statement.release();
+        }
+      }
+    }, $completion);
+  }
+
+  @Override
   public Object getByAnilistId(final int anilistId,
       final Continuation<? super CharacterEntity> $completion) {
     final String _sql = "SELECT * FROM characters WHERE anilistId = ? LIMIT 1";
@@ -316,6 +349,7 @@ public final class CharacterDao_Impl implements CharacterDao {
           final int _cursorIndexOfDescription = CursorUtil.getColumnIndexOrThrow(_cursor, "description");
           final int _cursorIndexOfLocalImagePath = CursorUtil.getColumnIndexOrThrow(_cursor, "localImagePath");
           final int _cursorIndexOfSiteUrl = CursorUtil.getColumnIndexOrThrow(_cursor, "siteUrl");
+          final int _cursorIndexOfImageUrl = CursorUtil.getColumnIndexOrThrow(_cursor, "imageUrl");
           final int _cursorIndexOfIsFavorite = CursorUtil.getColumnIndexOrThrow(_cursor, "isFavorite");
           final int _cursorIndexOfTimestamp = CursorUtil.getColumnIndexOrThrow(_cursor, "timestamp");
           final CharacterEntity _result;
@@ -334,13 +368,15 @@ public final class CharacterDao_Impl implements CharacterDao {
             _tmpLocalImagePath = _cursor.getString(_cursorIndexOfLocalImagePath);
             final String _tmpSiteUrl;
             _tmpSiteUrl = _cursor.getString(_cursorIndexOfSiteUrl);
+            final String _tmpImageUrl;
+            _tmpImageUrl = _cursor.getString(_cursorIndexOfImageUrl);
             final boolean _tmpIsFavorite;
             final int _tmp;
             _tmp = _cursor.getInt(_cursorIndexOfIsFavorite);
             _tmpIsFavorite = _tmp != 0;
             final long _tmpTimestamp;
             _tmpTimestamp = _cursor.getLong(_cursorIndexOfTimestamp);
-            _result = new CharacterEntity(_tmpId,_tmpAnilistId,_tmpName,_tmpAnimeTitle,_tmpDescription,_tmpLocalImagePath,_tmpSiteUrl,_tmpIsFavorite,_tmpTimestamp);
+            _result = new CharacterEntity(_tmpId,_tmpAnilistId,_tmpName,_tmpAnimeTitle,_tmpDescription,_tmpLocalImagePath,_tmpSiteUrl,_tmpImageUrl,_tmpIsFavorite,_tmpTimestamp);
           } else {
             _result = null;
           }
@@ -371,6 +407,7 @@ public final class CharacterDao_Impl implements CharacterDao {
           final int _cursorIndexOfDescription = CursorUtil.getColumnIndexOrThrow(_cursor, "description");
           final int _cursorIndexOfLocalImagePath = CursorUtil.getColumnIndexOrThrow(_cursor, "localImagePath");
           final int _cursorIndexOfSiteUrl = CursorUtil.getColumnIndexOrThrow(_cursor, "siteUrl");
+          final int _cursorIndexOfImageUrl = CursorUtil.getColumnIndexOrThrow(_cursor, "imageUrl");
           final int _cursorIndexOfIsFavorite = CursorUtil.getColumnIndexOrThrow(_cursor, "isFavorite");
           final int _cursorIndexOfTimestamp = CursorUtil.getColumnIndexOrThrow(_cursor, "timestamp");
           final CharacterEntity _result;
@@ -389,13 +426,15 @@ public final class CharacterDao_Impl implements CharacterDao {
             _tmpLocalImagePath = _cursor.getString(_cursorIndexOfLocalImagePath);
             final String _tmpSiteUrl;
             _tmpSiteUrl = _cursor.getString(_cursorIndexOfSiteUrl);
+            final String _tmpImageUrl;
+            _tmpImageUrl = _cursor.getString(_cursorIndexOfImageUrl);
             final boolean _tmpIsFavorite;
             final int _tmp;
             _tmp = _cursor.getInt(_cursorIndexOfIsFavorite);
             _tmpIsFavorite = _tmp != 0;
             final long _tmpTimestamp;
             _tmpTimestamp = _cursor.getLong(_cursorIndexOfTimestamp);
-            _result = new CharacterEntity(_tmpId,_tmpAnilistId,_tmpName,_tmpAnimeTitle,_tmpDescription,_tmpLocalImagePath,_tmpSiteUrl,_tmpIsFavorite,_tmpTimestamp);
+            _result = new CharacterEntity(_tmpId,_tmpAnilistId,_tmpName,_tmpAnimeTitle,_tmpDescription,_tmpLocalImagePath,_tmpSiteUrl,_tmpImageUrl,_tmpIsFavorite,_tmpTimestamp);
           } else {
             _result = null;
           }

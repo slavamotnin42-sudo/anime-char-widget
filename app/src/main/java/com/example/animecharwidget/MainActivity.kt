@@ -32,13 +32,13 @@ import com.example.animecharwidget.data.repository.CharacterRepository
 import com.example.animecharwidget.ui.screens.HistoryScreen
 import com.example.animecharwidget.ui.screens.SettingsScreen
 import com.example.animecharwidget.ui.theme.AnimeCharTheme
-
+import com.example.animecharwidget.widget.AnimeCharWidgetProvider
 import com.example.animecharwidget.worker.WorkScheduler
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
-import com.example.animecharwidget.widget.AnimeCharWidgetProvider
+
 class MainActivity : ComponentActivity() {
 
     private val pendingCharacterId = mutableStateOf<Int?>(null)
@@ -97,15 +97,23 @@ class MainActivity : ComponentActivity() {
                         when (selectedTab) {
                             0 -> SettingsScreen(
                                 settings = settings,
-                                onApplyAndRefresh = { genres, interval, language ->
-    scope.launch {
-        repo.settings.saveGenresAndInterval(genres, interval)
-        repo.settings.saveTargetLanguage(language)
-        WorkScheduler.schedulePeriodic(applicationContext, interval)
-        WorkScheduler.triggerImmediateUpdate(applicationContext)
-        Toast.makeText(this@MainActivity, "Сохранено! Обновление запущено...", Toast.LENGTH_SHORT).show()
-    }
-}                            )
+                                onApplyAndRefresh = { genres, interval, language, theme, opacity ->
+                                    scope.launch {
+                                        repo.settings.saveGenresAndInterval(genres, interval)
+                                        repo.settings.saveTargetLanguage(language)
+                                        repo.settings.saveTheme(theme)
+                                        repo.settings.saveOpacity(opacity)
+                                        WorkScheduler.schedulePeriodic(applicationContext, interval)
+                                        WorkScheduler.triggerImmediateUpdate(applicationContext)
+
+                                        Toast.makeText(
+                                            this@MainActivity,
+                                            "Сохранено! Обновление виджета запущено...",
+                                            Toast.LENGTH_SHORT
+                                        ).show()
+                                    }
+                                }
+                            )
 
                             1 -> HistoryScreen(
                                 characters = history,
@@ -125,15 +133,20 @@ class MainActivity : ComponentActivity() {
                                     }
                                 },
                                 onPinToWidget = { char ->
-    scope.launch {
-        val interval = repo.settings.getSettings().updateIntervalMinutes
-        repo.pinToWidget(char)
-        delay(200)
-        AnimeCharWidgetProvider.updateAllWidgets(applicationContext)
-        WorkScheduler.schedulePeriodic(applicationContext, interval)
-        Toast.makeText(this@MainActivity, "${char.name} отправлен на виджет", Toast.LENGTH_SHORT).show()
-    }
-}                            )
+                                    scope.launch {
+                                        val interval = repo.settings.getSettings().updateIntervalMinutes
+                                        repo.pinToWidget(char)
+                                        delay(100)
+                                        AnimeCharWidgetProvider.updateAllWidgets(applicationContext)
+                                        WorkScheduler.schedulePeriodic(applicationContext, interval)
+                                        Toast.makeText(
+                                            this@MainActivity,
+                                            "${char.name} отправлен на виджет",
+                                            Toast.LENGTH_SHORT
+                                        ).show()
+                                    }
+                                }
+                            )
                         }
                     }
                 }
@@ -148,7 +161,8 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun extractCharacterId(intent: Intent?) {
-        val id = intent?.getIntExtra(AnimeCharWidgetProvider.EXTRA_CHARACTER_ANILIST_ID, -1) ?: -1;        if (id > 0) {
+        val id = intent?.getIntExtra(AnimeCharWidgetProvider.EXTRA_CHARACTER_ANILIST_ID, -1) ?: -1
+        if (id > 0) {
             pendingCharacterId.value = id
         }
     }

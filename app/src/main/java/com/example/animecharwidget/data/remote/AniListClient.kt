@@ -1,5 +1,6 @@
 package com.example.animecharwidget.data.remote
 
+import android.util.Log
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import okhttp3.MediaType.Companion.toMediaType
@@ -60,8 +61,6 @@ class AniListClient {
             }
         """.trimIndent()
 
-
-        // Несколько попыток на случай редкого сочетания жанров или дубликатов
         repeat(4) { attempt ->
             val maxPage = if (attempt < 2) 15 else 5
             val randomPage = Random.nextInt(1, maxPage + 1)
@@ -85,7 +84,10 @@ class AniListClient {
                 .build()
 
             client.newCall(request).execute().use { response ->
-                if (!response.isSuccessful) return@use
+                if (!response.isSuccessful) {
+                    Log.w("AnimeChar", "AniList HTTP ${response.code} (genres=${genres.size}, page=$randomPage)")
+                    return@use
+                }
                 val body = response.body?.string() ?: return@use
                 val candidates = parseCandidates(body, excludedIds)
                 if (candidates.isNotEmpty()) {

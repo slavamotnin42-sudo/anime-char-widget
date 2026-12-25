@@ -24,6 +24,7 @@ object WorkScheduler {
         val safeInterval = intervalMinutes.coerceAtLeast(15L)
         val request = PeriodicWorkRequestBuilder<AnimeCharWorker>(safeInterval, TimeUnit.MINUTES)
             .setConstraints(networkConstraints)
+            .setInitialDelay(safeInterval, TimeUnit.MINUTES)
             .build()
 
         WorkManager.getInstance(context).enqueueUniquePeriodicWork(
@@ -33,14 +34,6 @@ object WorkScheduler {
         )
     }
 
-    /**
-     * Запускает немедленное обновление.
-     *
-     * ВАЖНО: периодический Worker здесь НЕ отменяется и НЕ перепланируется —
-     * иначе WorkManager иногда стартует новый периодический в ту же миллисекунду,
-     * и получается два параллельных Worker'а (гонка). От гонки защищает
-     * Mutex внутри AnimeCharWorker.
-     */
     fun triggerImmediateUpdate(context: Context) {
         val wm = WorkManager.getInstance(context)
 
@@ -64,11 +57,6 @@ object WorkScheduler {
         Log.d("AnimeChar", "triggerImmediateUpdate: enqueued")
     }
 
-    /**
-     * Полностью отменяет и ручной, и периодический Worker.
-     * Используется в pinToWidget — чтобы выбранный в истории персонаж
-     * не был перезаписан Worker'ом через секунду.
-     */
     fun cancelAll(context: Context) {
         val wm = WorkManager.getInstance(context)
         runCatching { wm.cancelUniqueWork(ONE_TIME_NAME) }

@@ -27,12 +27,20 @@ import com.example.animecharwidget.data.prefs.AvailableGenres
 import com.example.animecharwidget.data.prefs.AvailableLanguages
 import com.example.animecharwidget.data.prefs.UpdateIntervals
 import com.example.animecharwidget.data.prefs.UserSettings
+import com.example.animecharwidget.data.prefs.WidgetOpacity
+import com.example.animecharwidget.data.prefs.WidgetTheme
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun SettingsScreen(
     settings: UserSettings,
-    onApplyAndRefresh: (genres: Set<String>, intervalMinutes: Long, language: String) -> Unit
+    onApplyAndRefresh: (
+        genres: Set<String>,
+        intervalMinutes: Long,
+        language: String,
+        theme: WidgetTheme,
+        opacity: WidgetOpacity
+    ) -> Unit
 ) {
     var selectedGenres by remember(settings.selectedGenres) {
         mutableStateOf(settings.selectedGenres)
@@ -43,6 +51,12 @@ fun SettingsScreen(
     var selectedLanguage by remember(settings.targetLanguage) {
         mutableStateOf(settings.targetLanguage)
     }
+    var selectedTheme by remember(settings.theme) {
+        mutableStateOf(settings.theme)
+    }
+    var selectedOpacity by remember(settings.opacity) {
+        mutableStateOf(settings.opacity)
+    }
 
     Column(
         modifier = Modifier
@@ -52,7 +66,6 @@ fun SettingsScreen(
     ) {
         Text(text = "Жанры аниме", style = MaterialTheme.typography.titleMedium)
         Spacer(modifier = Modifier.height(8.dp))
-
         FlowRow(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)
@@ -77,7 +90,6 @@ fun SettingsScreen(
 
         Text(text = "Язык описания", style = MaterialTheme.typography.titleMedium)
         Spacer(modifier = Modifier.height(8.dp))
-
         FlowRow(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)
@@ -93,9 +105,50 @@ fun SettingsScreen(
 
         Spacer(modifier = Modifier.height(24.dp))
 
+        Text(text = "Тема виджета", style = MaterialTheme.typography.titleMedium)
+        Spacer(modifier = Modifier.height(8.dp))
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            FilterChip(
+                selected = selectedTheme == WidgetTheme.DARK,
+                onClick = { selectedTheme = WidgetTheme.DARK },
+                label = { Text("Тёмная") }
+            )
+            FilterChip(
+                selected = selectedTheme == WidgetTheme.LIGHT,
+                onClick = { selectedTheme = WidgetTheme.LIGHT },
+                label = { Text("Светлая") }
+            )
+            FilterChip(
+                selected = selectedTheme == WidgetTheme.AMOLED,
+                onClick = { selectedTheme = WidgetTheme.AMOLED },
+                label = { Text("AMOLED") }
+            )
+        }
+
+        Spacer(modifier = Modifier.height(24.dp))
+
+        Text(text = "Прозрачность фона", style = MaterialTheme.typography.titleMedium)
+        Spacer(modifier = Modifier.height(8.dp))
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            WidgetOpacity.entries.forEach { op ->
+                FilterChip(
+                    selected = selectedOpacity == op,
+                    onClick = { selectedOpacity = op },
+                    label = { Text("${op.percent}%") }
+                )
+            }
+        }
+
+        Spacer(modifier = Modifier.height(24.dp))
+
         Text(text = "Интервал автообновления", style = MaterialTheme.typography.titleMedium)
         Spacer(modifier = Modifier.height(8.dp))
-
         FlowRow(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)
@@ -112,7 +165,15 @@ fun SettingsScreen(
         Spacer(modifier = Modifier.height(32.dp))
 
         Button(
-            onClick = { onApplyAndRefresh(selectedGenres, selectedInterval, selectedLanguage) },
+            onClick = {
+                onApplyAndRefresh(
+                    selectedGenres,
+                    selectedInterval,
+                    selectedLanguage,
+                    selectedTheme,
+                    selectedOpacity
+                )
+            },
             modifier = Modifier.fillMaxWidth()
         ) {
             Text("Применить и обновить виджет")

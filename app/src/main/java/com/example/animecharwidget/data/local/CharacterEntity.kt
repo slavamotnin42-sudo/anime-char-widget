@@ -16,6 +16,7 @@ data class CharacterEntity(
     val description: String,
     val localImagePath: String,
     val siteUrl: String,
+    val imageUrl: String = "",
     val isFavorite: Boolean = false,
     val timestamp: Long = System.currentTimeMillis()
 )

@@ -33,16 +33,24 @@ class AnimeCharWorker(
             val saved = repo.fetchAndSaveNewCharacter()
             Log.d("AnimeChar", "Worker: saved=${saved?.name}")
 
-            delay(200)
+            if (isStopped) {
+                Log.d("AnimeChar", "Worker: stopped before update, skip widget update")
+                return@withLock Result.failure()
+            }
 
-            // Синхронно обновляем виджет — работает и в фоне
+            if (saved == null) {
+                Log.w("AnimeChar", "Worker: saved=null (AniList down / VPN?)")
+                return@withLock Result.failure()
+            }
+
+            delay(50)
+
             AnimeCharWidgetProvider.updateAllWidgets(applicationContext)
             Log.d("AnimeChar", "Worker: widgets updated")
 
             Result.success()
         } catch (e: Exception) {
             Log.e("AnimeChar", "Worker: exception", e)
-            runCatching { AnimeCharWidgetProvider.updateAllWidgets(applicationContext) }
             if (runAttemptCount < 2) Result.retry() else Result.failure()
         }
     }
